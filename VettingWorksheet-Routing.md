@@ -1,64 +1,69 @@
 # VettingWorksheet.js Routing File
-## Routing vettingworksheet.js through '/vettingworksheet/'
+## Table of Contents
+* [Routing Spec](#routing-h2)
+* [Requests](#requests-h2)
+* [Additional Functions](#add-func-h2)
+
+## <a name="routing-h2">Routing vettingworksheet.js through '/vettingworksheet/'</a>
 JS File: '/routes/vettingworksheet.js'
 
 Path: '/vettingworksheet/'
 
-## Requests
-> GET '/:id'
+## <a name="requests-h2">Requests</a>
+> **GET '/:id'**
 
 Loads the vetting worksheet. Loads DocumentPackage, VettingNotePackage, FinPackage, WorkItemPackage, highlightPackage. Then, it formats the data and loads it to page b3-worksheet-view with res.render.
 
-> GET '/exportPAF/:id'
+> **GET '/exportPAF/:id'**
 
 Loads the documents to 'exportPAF.hbs' which contains js files and actual JavaScript to load the files into PDF.
 
 Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults,
 
-> GET '/exportHandle/:id'
+> **GET '/exportHandle/:id'**
 
 Loads documents and data to 'exportPAF.hbs'.
 Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults,
 
-> Commented out POST '/cvsExports'
+> Commented out **POST '/cvsExports'**
 
-> POST '/csvExports'
+> **POST '/csvExports'**
 
 Additional section (not commented out). Just console logs
 
-> GET '/file/:name'
+> **GET '/file/:name'**
 
 Console logs. Commented out sections of code.
 
-> POST '/servicearea'
+> **POST '/servicearea'**
 
 Uses api.updateService and sends results in res.jsons (no status). Api.updateService updates DocumentPackage.
 
-> POST '/additem'
+> **POST '/additem'**
 
 Uses api.addWorkItem, which creates a new WorkItemPackage.
 
-> POST '/deleteitem'
+> **POST '/deleteitem'**
 
 Uses api.deleteWorkItem, which deletes the WorkItemPackage.
 
-> POST '/updateitem'
+> **POST '/updateitem'**
 
 Uses api.updateWorkItem, which updates WorkItemPackage.
 
-> POST '/financialForm'
+> **POST '/financialForm'**
 
 Uses form api.updateFinance, which is also updating WorkItemPackage.
 
-> POST '/displayYear'
+> **POST '/displayYear'**
 
 Uses api.getDocsByYear. Filters DocumentaPackage by the year and then returns it. Finally, it returns the results via res.json.
 
-> Uses '*'
+> **Uses '*'**
 
 Filters invalid POSTS requests.
 
-## Additional Functions
+## <a name="add-func-h2">Additional Functions</a>
 Contains functions (copies of)
 * isLoggedIn,
 * isLoggedInPost

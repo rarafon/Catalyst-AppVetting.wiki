@@ -1,67 +1,72 @@
 # RegUser.js Routing File
-## Routing regUser.js through '/user/'
+## Table of Contents
+* [Routing Spec](#routing-h2)
+* [Requests](#requests-h2)
+* [Additional Functions](#add-func-h2)
+
+## <a name="routing-h2">Routing regUser.js through '/user/'</a>
 JS File: '/routes/regUser.js'
 
 Path: '/user/'
 
-## Requests
-> GET '/register'
+## <a name="requests-h2">Requests</a>
+> **GET '/register'**
 
 Uses api.getUserRoles to get the user roles. Returns the newuserform.hbs to user.
 
-> POST '/registeruser'
+> **POST '/registeruser'**
 
 Uses api.postUser to create an user account
 
-> GET '/userSuccess'
+> **GET '/userSuccess'**
 
 Renders '/' (?)
 
-> GET '/userList'
+> **GET '/userList'**
 
 Uses api.getUsers to get the users and then loads it into uselist.hbs.
 
-> GET '/editUser'
+> **GET '/editUser'**
 
 Renders 'useredit.hbs'
 
-> POSTS '/editUser'
+> **POST '/editUser'**
 
 Uses api.updateUser to update the user account and then runs res.json of the result.
 
-> GET '/editUser'
+> **GET '/editUser'**
 
 Runs api.findUser to get an user account and then renders 'adminuseredit.hbs'
 
-> POST '/editUser'
+> **POST '/editUser'**
 
 Runs api.updateUser to update user account and returns results as JSON.
 
-> POST '/editUserRoles'
+> **POST '/editUserRoles'**
 
 Checks that it's an admin account and then uses api.updateUserRoles to update the user role of an account. Returns as JSON.
 
-> POST '/changePassword'
+> **POST '/changePassword'**
 
 Uses api.updatePassword  to change the password for an account. 
 
-> GET '/login'
+> **GET '/login'**
 
 Gets the login page 'userloginform.hbs'
 
-> POST '/login'
+> **POST '/login'**
 
 Authenticates the account and redirects depending on results ('/' if success, login if failure).
 
-> GET '/logout'
+> **GET '/logout'**
 
 Logs the user with req.logout() and then redirects to the login page.
 
-> USE '*”
+> **USE '*'**
 
 Catches post requests.
 
-## Additional Functions
+## <a name="add-func-h2">Additional Functions</a>
 Contains copies of functions
 * isLoggedIn,
 * isAdmin,

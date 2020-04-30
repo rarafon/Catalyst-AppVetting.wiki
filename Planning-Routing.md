@@ -1,39 +1,44 @@
 # Planning.js Routing File
-## Routing planning.js through '/pm/'
+## Table of Contents
+* [Routing Spec](#routing-h2)
+* [Requests](#requests-h2)
+* [Additional Functions](#add-func-h2)
+
+## <a name="routing-h2">Routing planning.js through '/pm/'</a>
 JS File: '/routes/planning.js'
 
 Path: '/pm/'
 
-## Requests
-> GET '/'
+## <a name="requests-h2">Requests</a>
+> **GET '/'**
 
 Uses api.getDocumentPlanning to get DocumentPackage, WorkItemPackage, PlanningPackage. Returns the data under projectplanningtool.hbs
 
-> POST '/deleteitem'
+> **POST '/deleteitem'**
 
 Uses api.deleteWorkItem to delete WorkItemPackage
 
-> POST 'additem'
+> **POST 'additem'**
 
 Uses api.addWorkItem to add a WorkItemPackage.
 
-> POST '/updaitem'
+> **POST '/updaitem'**
 
 Uses api.workWorkItem to update a WorkItemPackage.
 
-> POST '/updatesummary'
+> **POST '/updatesummary'**
 
 Runs api.putUpdateDocument and updates DocumentPackage.
 
-> POST /assessment'
+> **POST /assessment'**
 
 Uses api.saveAssessmentDocument to save/update AssessmentPackage.
 
-> USE '*'
+> **USE '*'**
 
 Catches invalid posts requests
 
-## Additional Functions
+## <a name="add-func-h2">Additional Functions</a>
 Contains function (copies)
 * formatElement
 * formatDate
