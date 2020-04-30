@@ -1,124 +1,124 @@
 # Routing
 ## Table of Contents
-* [Routing index.js through ‘/’](#indexjs-h2)
-* [Routing test.js through ‘/test/’](#testjs-h2)
-* [Routing view.js through ‘/view/’](#viewjs-h2)
-* [Routing edit.js through ‘/edit/’](#editjs-h2)
-* [Routing leadtime.js through ‘/leadtime/’](#leadtimejs-h2)
+* [Routing index.js through '/'](#indexjs-h2)
+* [Routing test.js through '/test/'](#testjs-h2)
+* [Routing view.js through '/view/'](#viewjs-h2)
+* [Routing edit.js through '/edit/'](#editjs-h2)
+* [Routing leadtime.js through '/leadtime/'](#leadtimejs-h2)
 * [Routing task.js through '/tasks/'](#taskjs-h2)
-* [Routing appform.js through ‘/application/’](#appformjs-h2)
-* [Routing vettingworksheet.js through ‘/vettingworksheet/’](#vettingworksheetjs-h2)
-* [Routing regUser.js through ‘/user/’](#reguserjs-h2)
-* [Routing site.js through ‘/site/’](#sitejs-h2)
-* [Routing planning.js through ‘/pm/’](#planningjs-h2)
-* [Routing projectsummary.js through ‘/projectsummary/’](#projectsummaryjs-h2)
-* [Routing partners.js through ‘/partners/’](#partnerjs-h2)
-* [Routing projectview.js through ‘/projectview/’](#projectviewjs-h2)
+* [Routing appform.js through '/application/'](#appformjs-h2)
+* [Routing vettingworksheet.js through '/vettingworksheet/'](#vettingworksheetjs-h2)
+* [Routing regUser.js through '/user/'](#reguserjs-h2)
+* [Routing site.js through '/site/'](#sitejs-h2)
+* [Routing planning.js through '/pm/'](#planningjs-h2)
+* [Routing projectsummary.js through '/projectsummary/'](#projectsummaryjs-h2)
+* [Routing partners.js through '/partners/'](#partnerjs-h2)
+* [Routing projectview.js through '/projectview/'](#projectviewjs-h2)
 
 
 ## <a name="indexjs-h2">Routing index.js through '/'</a>
 ### Requests
-> GET ‘/’
+> GET '/'
 Renders index hbs page
 
 ## <a name="testjs-h2">Routing view.js through '/test/'</a>
-JS File ‘/routes/test.js’
-Path: ‘/test/’
+JS File '/routes/test.js'
+Path: '/test/'
 
 Test pages to get documents, highlights
 
-## <a name="viewjs-h2">Routing view.js through ‘/view/’</a>
-JS File ‘/routes/view.js’
-Path: ‘/view/’
+## <a name="viewjs-h2">Routing view.js through '/view/'</a>
+JS File '/routes/view.js'
+Path: '/view/'
 
 ### Requests
-> POST ‘/csvExport’
+> POST '/csvExport'
 
 Non-working page. Actual code is commented out. Originally used for exporting to CSV
 
-> GET ‘/’
+> GET '/'
 
 Uses vetting.hbs. Vetting page to view all applications in a single table
 
-> POST ‘/addNote’
+> POST '/addNote'
 
 Uses api.postVettingNote, which adds a vetting note to the database. Uses Schema VettingNotePackage
 
-> POST ‘/delNote’
+> POST '/delNote'
 
 Deletes a vetting note. Uses api.removeVettingNote
 
-> POST ‘/updateNote’
+> POST '/updateNote'
 
 Uses api.UpdateVettingNote. Updates vetting note
 
-> POST ‘/addProjectNote’
+> POST '/addProjectNote'
 
 Adds project note, which uses schema ProjectNotePackage
 
-> POST ‘/delProjectNote’
+> POST '/delProjectNote'
 
 Deletes project note using api.removeProjectNote
 
-> POST ‘/updateProjectNote’
+> POST '/updateProjectNote'
 
 Updates project note using api.updateProjectNote
 
-> GET ‘/:id’
+> GET '/:id'
 
 Views an application
 
-> USE ‘*’
+> USE '*'
 
 Routes invalid post requests
 
 ### Additional Functions
-Contains functions (it’s own copy) 
+Contains functions (it's own copy) 
 
 * formatDate: formats date from mongoDB into a formatted string, 
-* formatStatus: Changes status from property of an entity into a formatted string to display, eg ‘discuss’ to ‘On Hold – Pending Discussion’, 
+* formatStatus: Changes status from property of an entity into a formatted string to display, eg 'discuss' to 'On Hold – Pending Discussion', 
 * isLoggedIn,
 * IsLoggedInPost
 
-## <a name="editjs-h2">Routing edit.js through ‘/edit/’</a>
-JS File: ‘/routes/edit.js’
+## <a name="editjs-h2">Routing edit.js through '/edit/'</a>
+JS File: '/routes/edit.js'
 
-Path: ‘/edit/’
+Path: '/edit/'
 
 ### Requests
-> POST ‘/highlight/:id’
+> POST '/highlight/:id'
 
 Edits highlight features of highlightPackage schema and uses api.toggleHighlight
 
-> POST ‘/:id’
+> POST '/:id'
 
 Highlights a single data property using api.putUpdateDocument
 
-> POST ‘/project/:id’
+> POST '/project/:id'
 
 Handles  single data highlight for a project using api.putUpdateProject
 
-> POST ‘/work/:id’
+> POST '/work/:id'
 
 Updates WorkItemPackage using api.putUpdateWork
 
-> POST ‘/customnote/:id’
+> POST '/customnote/:id'
 
 Saves a custom checklist note using api.saveCustomChecklist and ProjectPlanPackage schema.
 
-> POST ‘/putUpdatePartner/:id’
+> POST '/putUpdatePartner/:id'
 
 Updates partner package using PartnerPackage scehma and api.putUpdatePartner. 
 
-> POST ‘/array/:id’
+> POST '/array/:id'
 
 Updates elements in an array. Uses api.putUpdateArray and updates all the fields specified there to DocumentPackage schema.
 
-> POST ‘/address/:id’
+> POST '/address/:id'
 
 Updates Address component DocumentPackage from req.body fields.
 
-> POST ‘/name/:id’
+> POST '/name/:id'
 
 Updates Name component DocumentPackage from req.body fields.
 
@@ -129,18 +129,18 @@ Contains functions (own copy)
 * isLoggedInWork: Checks if user is project management,
 * isLoggedInProjectRole: checks if user is project management role
 
-## <a name="leadtimejs-h2">Routing leadtime.js through ‘/leadtime/’</a>
+## <a name="leadtimejs-h2">Routing leadtime.js through '/leadtime/'</a>
 
-JS File: “/routes/leadtime.js’
+JS File: “/routes/leadtime.js'
 
-Path: ‘/leadtime/’
+Path: '/leadtime/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
 Gets lead time from LeadTimeDefaults schema using api.getLeadTimeDefaults
 
-> POST ‘/’
+> POST '/'
 
 Creates lead time from LeadTimeDefaults schema using api.setLeadTimeDefaults
 
@@ -149,111 +149,111 @@ Contains functions (own copy)
 * isLoggedIn,
 * isLoggedInPost: checks if admin or vetting agent
 
-## <a name="taskjs-h2">Routing task.js through ‘/tasks/</a>
-JS File: ‘/routes/task.js’
+## <a name="taskjs-h2">Routing task.js through '/tasks/</a>
+JS File: '/routes/task.js'
 
-Path: ‘/tasks/’
+Path: '/tasks/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
-Maps out IDs of ProjectPlanPackage owned tasks and open tasks and renders the usertasks handlebar page. The page is working, but I couldn’t find a link anywhere from the site to access this portion.
+Maps out IDs of ProjectPlanPackage owned tasks and open tasks and renders the usertasks handlebar page. The page is working, but I couldn't find a link anywhere from the site to access this portion.
 
 ### Additional Functions
 Contains function copies of 
 * isLoggedIn,
 * isLoggedInPost
 
-## <a name="appformjs-h2">Routing appform.js through ‘/application/’</a>
-JS File: ‘/routes/appform’
+## <a name="appformjs-h2">Routing appform.js through '/application/'</a>
+JS File: '/routes/appform'
 
-Path: ‘/application/’
+Path: '/application/'
 
 ### Requests
-> GET ‘/add’
+> GET '/add'
 
 Renders applicationform.hbs, which is the application form that people use to sign up for the program.
 
-> GET ‘/success’
+> GET '/success'
 
 Renders to applicationsuccess.hbs, the success page.
 
-> GET ‘/show’
+> GET '/show'
 
-Loads all Application model (still unclear what that is or where it’s being access from). Renders rest-list and basically gives it dummy data.
+Loads all Application model (still unclear what that is or where it's being access from). Renders rest-list and basically gives it dummy data.
 
-> GET ‘/show-all’
+> GET '/show-all'
 
 Loads all Application model (comments say documentas) and returns it as JSON.
 
-> GET ‘/helper-last-name’
+> GET '/helper-last-name'
 
 Uses Application.findLastName and then returns result as JSON.
 
-> POST ‘/insert_user’
+> POST '/insert_user'
 
-Logs to console some values, but doesn’t do anything.
+Logs to console some values, but doesn't do anything.
 
 ### Additional Functions
 Contains a copy of function
 * isLoggedIn
 
-## <a name="vettingworksheetjs-h2">Routing vettingworksheet.js through ‘/vettingworksheet/’</a>
-JS File: ‘/routes/vettingworksheet.js’
+## <a name="vettingworksheetjs-h2">Routing vettingworksheet.js through '/vettingworksheet/'</a>
+JS File: '/routes/vettingworksheet.js'
 
-Path: ‘/vettingworksheet/’
+Path: '/vettingworksheet/'
 
 ### Requests
-> GET ‘/:id’
+> GET '/:id'
 
 Loads the vetting worksheet. Loads DocumentPackage, VettingNotePackage, FinPackage, WorkItemPackage, highlightPackage. Then, it formats the data and loads it to page b3-worksheet-view with res.render.
 
-> GET ‘/exportPAF/:id’
+> GET '/exportPAF/:id'
 
-Loads the documents to ‘exportPAF.hbs’ which contains js files and actual JavaScript to load the files into PDF.
+Loads the documents to 'exportPAF.hbs' which contains js files and actual JavaScript to load the files into PDF.
 
 Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults,
 
-> GET ‘/exportHandle/:id’
+> GET '/exportHandle/:id'
 
-Loads documents and data to ‘exportPAF.hbs’.
+Loads documents and data to 'exportPAF.hbs'.
 Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults,
 
-> Commented out POST ‘/cvsExports’
+> Commented out POST '/cvsExports'
 
-> POST ‘/csvExports’
+> POST '/csvExports'
 
 Additional section (not commented out). Just console logs
 
-> GET ‘/file/:name’
+> GET '/file/:name'
 
 Console logs. Commented out sections of code.
 
-> POST ‘/servicearea’
+> POST '/servicearea'
 
 Uses api.updateService and sends results in res.jsons (no status). Api.updateService updates DocumentPackage.
 
-> POST ‘/additem’
+> POST '/additem'
 
 Uses api.addWorkItem, which creates a new WorkItemPackage.
 
-> POST ‘/deleteitem’
+> POST '/deleteitem'
 
 Uses api.deleteWorkItem, which deletes the WorkItemPackage.
 
-> POST ‘/updateitem’
+> POST '/updateitem'
 
 Uses api.updateWorkItem, which updates WorkItemPackage.
 
-> POST ‘/financialForm’
+> POST '/financialForm'
 
 Uses form api.updateFinance, which is also updating WorkItemPackage.
 
-> POST ‘/displayYear’
+> POST '/displayYear'
 
 Uses api.getDocsByYear. Filters DocumentaPackage by the year and then returns it. Finally, it returns the results via res.json.
 
-> Uses ‘*’
+> Uses '*'
 
 Filters invalid POSTS requests.
 
@@ -262,65 +262,65 @@ Contains functions (copies of)
 * isLoggedIn,
 * isLoggedInPost,
 
-## <a name="reguserjs-h2">Routing regUser.js through ‘/user/’</a>
-JS File: ‘/routes/regUser.js’
+## <a name="reguserjs-h2">Routing regUser.js through '/user/'</a>
+JS File: '/routes/regUser.js'
 
-Path: ‘/user/’
+Path: '/user/'
 
 ### Requests
-> GET ‘/register’
+> GET '/register'
 
 Uses api.getUserRoles to get the user roles. Returns the newuserform.hbs to user.
 
-> POST ‘/registeruser’
+> POST '/registeruser'
 
 Uses api.postUser to create an user account
 
-> GET ‘/userSuccess’
+> GET '/userSuccess'
 
-Renders ‘/’ (?)
+Renders '/' (?)
 
-> GET ‘/userList’
+> GET '/userList'
 
 Uses api.getUsers to get the users and then loads it into uselist.hbs.
 
-> GET ‘/editUser’
+> GET '/editUser'
 
-Renders ‘useredit.hbs’
+Renders 'useredit.hbs'
 
-> POSTS ‘/editUser’
+> POSTS '/editUser'
 
 Uses api.updateUser to update the user account and then runs res.json of the result.
 
-> GET ‘/editUser’
+> GET '/editUser'
 
-Runs api.findUser to get an user account and then renders ‘adminuseredit.hbs’
+Runs api.findUser to get an user account and then renders 'adminuseredit.hbs'
 
-> POST ‘/editUser’
+> POST '/editUser'
 
 Runs api.updateUser to update user account and returns results as JSON.
 
-> POST ‘/editUserRoles’
+> POST '/editUserRoles'
 
-Checks that it’s an admin account and then uses api.updateUserRoles to update the user role of an account. Returns as JSON.
+Checks that it's an admin account and then uses api.updateUserRoles to update the user role of an account. Returns as JSON.
 
-> POST ‘/changePassword’
+> POST '/changePassword'
 
 Uses api.updatePassword  to change the password for an account. 
 
-> GET ‘/login’
+> GET '/login'
 
-Gets the login page ‘userloginform.hbs’
+Gets the login page 'userloginform.hbs'
 
-> POST ‘/login’
+> POST '/login'
 
-Authenticates the account and redirects depending on results (‘/’ if success, login if failure).
+Authenticates the account and redirects depending on results ('/' if success, login if failure).
 
-> GET ‘/logout’
+> GET '/logout'
 
 Logs the user with req.logout() and then redirects to the login page.
 
-> USE ‘*”
+> USE '*”
 
 Catches post requests.
 
@@ -330,37 +330,37 @@ Contains copies of functions
 * isAdmin,
 * isLoggedInPost
 
-## <a name="sitejs-h2">Routing site.js through ‘/site/’</a>
-JS File: ‘/routes/site.js’
+## <a name="sitejs-h2">Routing site.js through '/site/'</a>
+JS File: '/routes/site.js'
 
-Path: ‘/site/’
+Path: '/site/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
-Uses api.getDocumentSTatusSite to get the DocumentPackages that have the site status. Then, it loads the page to ‘siteassessment.hbs’
+Uses api.getDocumentSTatusSite to get the DocumentPackages that have the site status. Then, it loads the page to 'siteassessment.hbs'
 
-> GET ‘/:id’
+> GET '/:id'
 
 Uses api.getDocumentSite and api.getProjPartnersLeaders to get the partners and the document of that id. Loads the page to siteassessment.hbs
 
-> POST ‘/addItem’
+> POST '/addItem'
 
 Uses api.addWorkItem to add a work item. Returns JSON.
 
-> POST ‘/updateItem’
+> POST '/updateItem'
 
 Uses api.updateWorkItem to update.
 
-> POST ‘/updatesummary’
+> POST '/updatesummary'
 
 Uses api.putUpdateDocument to update DocumentPackage.
 
-> POST ‘/assessment’
+> POST '/assessment'
 
 Uses api.saveAssessmentDocument. This updates AssessmentPackage.
 
-> USE ‘*’
+> USE '*'
 
 Catches invalid posts requests.
 
@@ -371,37 +371,37 @@ Contains function (actual copy)
 * isLoggedIn,
 * isLoggedInPost
 
-## <a name="planningjs-h2">Routing planning.js through ‘/pm/’</a>
-JS File: ‘/routes/planning.js’
+## <a name="planningjs-h2">Routing planning.js through '/pm/'</a>
+JS File: '/routes/planning.js'
 
-Path: ‘/pm/’
+Path: '/pm/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
 Uses api.getDocumentPlanning to get DocumentPackage, WorkItemPackage, PlanningPackage. Returns the data under projectplanningtool.hbs
 
-> POST ‘/deleteitem’
+> POST '/deleteitem'
 
 Uses api.deleteWorkItem to delete WorkItemPackage
 
-> POST ‘additem’
+> POST 'additem'
 
 Uses api.addWorkItem to add a WorkItemPackage.
 
-> POST ‘/updaitem’
+> POST '/updaitem'
 
 Uses api.workWorkItem to update a WorkItemPackage.
 
-> POST ‘/updatesummary’
+> POST '/updatesummary'
 
 Runs api.putUpdateDocument and updates DocumentPackage.
 
-> POST /assessment’
+> POST /assessment'
 
 Uses api.saveAssessmentDocument to save/update AssessmentPackage.
 
-> USE ‘*’
+> USE '*'
 
 Catches invalid posts requests
 
@@ -413,41 +413,41 @@ Contains function (copies)
 * isLoggedIn
 * isLoggedInPost
 
-## <a name="projectsummaryjs-h2">Routing projectsummary.js through ‘/projectsummary/’</a>
-JS File: ‘/routes/projectsummary.js’
+## <a name="projectsummaryjs-h2">Routing projectsummary.js through '/projectsummary/'</a>
+JS File: '/routes/projectsummary.js'
 
-Path: ‘/projectsummary/’
+Path: '/projectsummary/'
 
 ### Requests
-> Commented out POST ‘/csvExport’
+> Commented out POST '/csvExport'
 
-> Commented out GET ‘/file/:name’
+> Commented out GET '/file/:name'
 
-> POST ‘/csvExport’
+> POST '/csvExport'
 
 Logs to console.
 
-> GET ‘/’
+> GET '/'
 
-Runs api.getProjectsByStatus and api.getSumaryPartners. This gets DocumentPackages and then the PartnerPackages. Finally, it renders ‘/projectsummary.hbs’
+Runs api.getProjectsByStatus and api.getSumaryPartners. This gets DocumentPackages and then the PartnerPackages. Finally, it renders '/projectsummary.hbs'
 
-> POST ‘/addNote’
+> POST '/addNote'
 
 Uses api.postVettingNote to create a VettingNotePackage under a user.
 
-> POST ‘/delNote’
+> POST '/delNote'
 
 Uses api.removeVettingNote to remove a VettingNotePackage.
 
-> POST ‘/updateNote’
+> POST '/updateNote'
 
 Uses api.updateVettingNote to update a VettingNotePackage.
 
-> GET ‘/:id’
+> GET '/:id'
 
-Gets a HighlightPackage, DocumentPackage, VettingNotePackage and then renders it under ‘b3-view.hbs’
+Gets a HighlightPackage, DocumentPackage, VettingNotePackage and then renders it under 'b3-view.hbs'
 
-> USE ‘*’
+> USE '*'
 
 Catches invalid posts requests
 
@@ -459,36 +459,36 @@ Contains function (copies)
 * isLoggedIn
 * isLoggedInPost
 
-## <a name="partnerjs-h2">Routing partners.js through ‘/partners/’</a>
-JS File: ‘/routes/partners.js’
-Path: ‘/partners/’
+## <a name="partnerjs-h2">Routing partners.js through '/partners/'</a>
+JS File: '/routes/partners.js'
+Path: '/partners/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
 Uses api.getProjPartnersLeaders to load PartnerPackage and ProjectSummaryPackage. Also saves into the latter. Returns results by res.send(results).
 
-> POST ‘/getPartnerAssoc’
+> POST '/getPartnerAssoc'
 
 Usese api.getProjectPartnerLeaders and saves ProjectSummaryPackage while also getting PartnerPackage. Returns JSON.
 
-> POST ‘/createPartnerAssoc’
+> POST '/createPartnerAssoc'
 
 Updatees  ProjectSummaryPackage with an assocPartners. Returns JSON.
 
-> POST ‘/createPartner’
+> POST '/createPartner'
 
 Uses api.createPartner to save a new PartnerPackge. Returns JSON.
 
-> POST ‘/deletePartner’
+> POST '/deletePartner'
 
 Uses api.deletePartner to delet a PartnerPackage. Returns JSON.
 
-> POST ‘/getPartner’
+> POST '/getPartner'
 
 Uses api.getPartner to get a PartnerPackage. Returns JSON.
 
-> USE ‘*’
+> USE '*'
 
 Catches invalid posts requests
 
@@ -501,45 +501,45 @@ Contains function (copies)
 * isLoggedInPost
 * isLoggedInPostMultiRoles
 
-## <a name="projectviewjs-h2">Routing projectview.js through ‘/projectview/’</a>
-JS File: ‘/routes/projectview’
+## <a name="projectviewjs-h2">Routing projectview.js through '/projectview/'</a>
+JS File: '/routes/projectview'
 
-Path: ‘/projectview/’
+Path: '/projectview/'
 
 ### Requests
-> GET ‘/’
+> GET '/'
 
-Contains lots of commented out code, which was probably pushed to api.getDocumentSTatusSite, which it uses now. This gets from Documentpackage. Finally redirects to ‘/projectsummary’
+Contains lots of commented out code, which was probably pushed to api.getDocumentSTatusSite, which it uses now. This gets from Documentpackage. Finally redirects to '/projectsummary'
 
-> GET ‘/:id’
+> GET '/:id'
 
-Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults. Loads the data and renders ‘projectview.hbs’
+Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults. Loads the data and renders 'projectview.hbs'
 
-> GET ‘/exporPDF/:id’
+> GET '/exporPDF/:id'
 
-Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults. Renders ‘exportPDF’ which uses JavaScript and handlebars to create a PDF document.
+Uses api.getDocumentSite, api.getProjPartnersLeaders, api.getAssignableUsers, api.getWrapUpDoc, api.getProjectPlanDoc, api.getLeadtimeDefaults. Renders 'exportPDF' which uses JavaScript and handlebars to create a PDF document.
 
-> POST ‘/addItem’
+> POST '/addItem'
 
 Uses api.addWorkItem to get a work item. WorkItemPackage
 
-> POST ‘/updateItem’
+> POST '/updateItem'
 
 Updates WorkItemPackage using api.updateWorkItem.
 
-> POST ‘/updatesummary’
+> POST '/updatesummary'
 
 Uses api.putUpdateDocument which updates portion of DocumentPackage.
 
-> POST ‘/wrapup’
+> POST '/wrapup'
 
 Uses api.saveProjectWrapUp to update ProjectWrapUpPackage.
 
-> POST ‘/plan’
+> POST '/plan'
 
 Uses api.saveProjectPlan to save to ProjectPlanPacakge.
 
-> USE ‘*’
+> USE '*'
 
 Catches invalid posts requests
 
