@@ -17,18 +17,25 @@
 
 
 ## <a name="indexjs-h2">Routing index.js through '/'</a>
+JS File '/routes/index.js'
+
+Path '/'
+
 ### Requests
 > GET '/'
+
 Renders index hbs page
 
 ## <a name="testjs-h2">Routing view.js through '/test/'</a>
 JS File '/routes/test.js'
+
 Path: '/test/'
 
 Test pages to get documents, highlights
 
 ## <a name="viewjs-h2">Routing view.js through '/view/'</a>
 JS File '/routes/view.js'
+
 Path: '/view/'
 
 ### Requests
