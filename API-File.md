@@ -4,9 +4,9 @@ File Path: /controllers/api.js
 Description: Helper file used for the Catalyst AppVetting application that contains the middleware functions. It's used in the routing files and routing functions.
 
 ## Table of Contents
-* [getAllDocuments](#getalldocuments)
-* [getDocumentById](#getdocmentbyid)
-* [getDocumentStatusSite](#getdocumentstatussite)
+* [getAllDocuments](#getAllDocuments)
+* [getDocumentById](#getDocumentById)
+* [getDocumentStatusSite](#getDocumentStatusSite)
 * [getDocumentSite](#getDocumentSite)
 * [getDocumentPlanning](#getDocumentPlanning)
 * [getUsers](#getUsers)
