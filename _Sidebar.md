@@ -1,15 +1,2 @@
-**Routing Files**
-* [[Index Routing]]
-* [[Test Routing]]
-* [[View Routing]]
-* [[Edit Routing]]
-* [[Leadtime Routing]]
-* [[Task Routing]]
-* [[Appform Routing]]
-* [[VettingWorksheet Routing]]
-* [[RegUser Routing]]
-* [[Site Routing]]
-* [[Planning Routing]]
-* [[ProjectSummary Routing]]
-* [[Partners Routing]]
-* [[ProjectView Routing]]
+**Documentation**
+* [[Routing Files]]
